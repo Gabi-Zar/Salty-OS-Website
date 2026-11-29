@@ -94,6 +94,7 @@
     "install.actions.username.label": "Nom d'utilisateur",
     "install.actions.username.placeholder": "Votre nom",
     "install.actions.username.save": "Modifier le nom d'utilisateur",
+    "install.actions.username.success": "Nom d'utilisateur modifié avec succès",
     "install.actions.uninstall": "Désinstaller",
     "install.actions.erase": "Effacer",
     "install.actions.saltyBig": "SaltyOS avec plus d'espace pour les applications externes",

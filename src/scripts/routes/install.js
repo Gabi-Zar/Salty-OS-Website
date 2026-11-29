@@ -1,5 +1,6 @@
 import Numworks from "salty-os.js";
 import { linkNwa } from "../common/nwlink.js";
+import { showToast } from "../common/toast.js";
 
 async function wait(ms) {
     await new Promise((r) => setTimeout(r, ms));
@@ -212,10 +213,13 @@ export async function initInstall() {
             const usernameButton = document.getElementById(`install-username-button-${slotChar}`);
             usernameButton.disabled = false;
             usernameButton.title = "";
-            usernameButton.addEventListener("click", async () => {
+            usernameButton.onclick = async () => {
+                usernameButton.disabled = true;
                 await calculator.writeUsername(slotChar, usernameInput.value);
                 updateInstallInterface(model, await calculator.getPlatformInfo());
-            });
+                showToast(i18n.usernameSuccess);
+                usernameButton.disabled = false;
+            };
 
             const versionMajor = Number(slot.version?.slice(0, 2)) || 0;
             if (versionMajor < 22) {
