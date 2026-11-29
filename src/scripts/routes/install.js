@@ -156,7 +156,7 @@ export async function initInstall() {
         else connectButton.classList.remove("hidden");
 
         setInfo("model", `N${model} - ${state ? i18n.unlocked : i18n.locked}`);
-        setInfo("activeSlot", info.slot.name);
+        setInfo("activeSlot", info.slot.name === info.slot.kernelName || info.slot.name === "Bootloader" ? info.slot.name : `Userland: ${info.slot.name} & Kernel: ${info.slot.kernelName}`);
         for (const slotID of ["slotA", "slotB"]) {
             const slot = info[slotID];
             const slotChar = slotID.charAt(4);
@@ -246,7 +246,7 @@ export async function initInstall() {
                 reasons.uninstall = i18n.saltyLocked;
                 reasons.erase = i18n.saltyLocked;
                 reasons.epsilon = i18n.saltyLocked;
-            } else if (info.slot.name === slotChar) {
+            } else if (info.slot.name !== "Bootloader" && (info.slot.name === slotChar || info.slot.kernelName === slotChar)) {
                 reasons.salty = i18n.saltyBadslot;
                 reasons.saltyKernel = i18n.saltyBadslot;
                 reasons.saltyBig = i18n.saltyBadslot;
