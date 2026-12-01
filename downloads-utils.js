@@ -31,7 +31,6 @@ async function saltyOSDownload() {
         }
 
         downloadedVersion = release.tag_name;
-        setTimeout(() => saltyOSDownload(), 24 * 60 * 60 * 1000);
     }
 }
 

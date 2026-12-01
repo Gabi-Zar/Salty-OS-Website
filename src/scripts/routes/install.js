@@ -348,7 +348,7 @@ export async function initInstall() {
                     ]),
                 saltyBig: () =>
                     flash(async () => [
-                        ...(await dfuSteps(`/bin/SaltyOS.userland.onboarding.allow3rdparty.${slotChar}.custom_kernel.big_userland.n${model}.dfu`)),
+                        ...(await dfuSteps(`/bin/SaltyOS.userland.onboarding.allow3rdparty.${slotChar}.big_userland.n${model}.dfu`)),
                         await binStep(`/bin/SaltyOS.kernel.${slotChar}.n${model}.bin`, slotAddress),
                         await binStep("/bin/SaltyOS.theme_area.bin", themesAddress),
                     ]),
