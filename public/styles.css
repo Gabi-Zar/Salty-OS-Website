@@ -369,7 +369,7 @@ h2::after {
 }
 
 section {
-    padding: clamp(40px, 8vh, 100px) clamp(20px, 4vw, 60px);
+    padding: clamp(30px, 6vh, 60px) clamp(20px, 4vw, 60px);
     width: 100%;
     box-sizing: border-box;
 }
@@ -539,6 +539,421 @@ section {
     text-align: center;
 }
 
+.package {
+    padding-inline: clamp(12px, 2vw, 32px);
+}
+
+.pack-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.pack-tab {
+    width: auto;
+    height: 44px;
+    padding: 0 20px;
+    color: var(--text-color);
+    background-color: var(--transparent-black);
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+}
+
+.pack-tab:hover {
+    background-color: var(--grey);
+    border-radius: 12px;
+}
+
+.pack-tab[aria-selected="true"] {
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.package-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(420px, 40vh, 600px);
+    gap: clamp(16px, 3vw, 48px);
+    align-items: start;
+    margin-top: 20px;
+}
+
+.package-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.pack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+.pack-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 6px 10px 6px 6px;
+    background-color: var(--transparent-black);
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+    transition:
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.pack-item.selected {
+    border-color: var(--secondary-color);
+}
+
+.pack-item.dragging {
+    opacity: 0.4;
+}
+
+.pack-item.drop-target {
+    border-color: var(--text-color);
+    border-style: dashed;
+}
+
+.pack-handle {
+    padding: 0 6px;
+    color: var(--secondary-text-color);
+    cursor: grab;
+    user-select: none;
+}
+
+.pack-name {
+    flex: 1 1 120px;
+    min-width: 0;
+    width: auto;
+    height: 40px;
+    padding: 0 8px;
+    color: var(--text-color);
+    background: none;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: unset;
+}
+
+.pack-name:hover {
+    background: none;
+    color: var(--secondary-color);
+}
+
+.pack-name:active {
+    transform: none;
+}
+
+.pack-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.85rem;
+    color: var(--secondary-text-color);
+}
+
+.pack-meta.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.pack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--text-color);
+    background-color: var(--grey);
+}
+
+.package-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.package-actions button {
+    width: auto;
+    padding: 0 20px;
+}
+
+.package-sim,
+.pack-viewer,
+.pack-send-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.package-sim {
+    position: sticky;
+    top: 100px;
+}
+
+.package-sim iframe {
+    width: 100%;
+    aspect-ratio: 1192 / 2220;
+    border: none;
+}
+
+.pack-sim-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: -16%;
+}
+
+.pack-sim-controls button {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.pack-sim-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pack-send {
+    width: 100%;
+}
+
+.pack-send[aria-disabled="true"],
+.pack-send[aria-disabled="true"]:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--grey);
+    color: var(--text-color);
+    border-radius: 10px;
+    transform: none;
+}
+
+:where(.package) .card-text {
+    display: block;
+    text-align: left;
+}
+
+.theme-badge {
+    padding: 2px 10px;
+    border: 1px solid var(--grey);
+    border-radius: 999px;
+    color: var(--text-color);
+}
+
+.theme-badge.approved {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.row-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.row-button:hover {
+    background-color: var(--tertiary-color);
+    border-radius: 12px;
+}
+
+a.row-button {
+    color: var(--primary-color);
+}
+
+button.danger {
+    background-color: var(--primary-error-color);
+    color: var(--text-color);
+}
+
+button.danger:hover {
+    background-color: var(--secondary-error-color);
+}
+
+button.danger:disabled {
+    background-color: var(--grey);
+}
+
+@media (max-width: 900px) {
+    .package-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .package-sim {
+        position: static;
+        max-width: 380px;
+        width: 100%;
+        margin-inline: auto;
+    }
+}
+
+.account-menu {
+    position: relative;
+}
+
+.account-trigger {
+    position: relative;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+}
+
+.account-trigger .logo {
+    aspect-ratio: 1;
+}
+
+.account-trigger:hover {
+    background: none;
+    border-radius: 0;
+    transform: scale(1.1);
+}
+
+.account-name {
+    position: absolute;
+    top: calc(100% - 10px);
+    left: 50%;
+    max-width: calc(100% + 24px);
+    transform: translateX(-50%);
+    overflow: hidden;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    color: var(--secondary-color);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-trigger .tooltiptext {
+    top: calc(100% + 14px);
+}
+
+.account-trigger:hover .tooltiptext,
+.account-trigger:focus-visible .tooltiptext {
+    visibility: visible;
+}
+
+.account-popup {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 0;
+    z-index: 200;
+    width: min(340px, calc(100vw - 24px));
+    padding: 20px;
+    background-color: var(--darker-transparent-black);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.account-pane {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.account-pane h3 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    padding-right: 28px;
+}
+
+.account-pane h3::after {
+    left: -4px;
+    bottom: -2px;
+    width: calc(100% + 8px);
+    height: clamp(2px, 0.5vw, 2px);
+}
+
+.account-popup .account-pane input {
+    flex: none;
+    width: 100%;
+}
+
+.account-pane button {
+    width: 100%;
+}
+
+.account-pane .card-text {
+    justify-content: flex-start;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.account-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.account-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 22px;
+    line-height: 1;
+    background: none;
+    color: var(--text-color);
+}
+
+.account-close:hover {
+    background: var(--grey);
+}
+
+.link-button {
+    height: auto;
+    padding: 4px 0;
+    background: none;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.link-button:hover {
+    background: none;
+    color: var(--tertiary-color);
+}
+
 .hidden {
     display: none;
 }
@@ -555,6 +970,7 @@ button {
     height: 40px;
     transition: all 0.2s ease;
     font-weight: 500;
+    cursor: pointer;
 }
 
 button:hover {
@@ -609,7 +1025,7 @@ hr {
 
 .tooltiptext {
     visibility: hidden;
-    top: calc(100% + 8px);
+    top: calc(100% + 12px);
     left: 50%;
     transform: translateX(-50%);
     min-width: max(40px, 2.5vw);
@@ -1001,7 +1417,8 @@ section.install {
 }
 
 .install-actions input,
-.browse-controls input {
+.browse-controls input,
+.account-pane input {
     flex: 1 1 140px;
     min-width: 0;
     height: 48px;
@@ -1019,7 +1436,9 @@ section.install {
 .install-actions input:hover,
 .install-actions input:focus,
 .browse-controls input:hover,
-.browse-controls input:focus {
+.browse-controls input:focus,
+.account-pane input:hover,
+.account-pane input:focus {
     border-color: var(--secondary-color);
     border-radius: 12px;
 }

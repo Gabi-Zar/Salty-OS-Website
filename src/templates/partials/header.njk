@@ -31,5 +31,8 @@
             </div>
             <span id="archive-counter" class="badge hidden">0</span>
         </a>
+        {% include "partials/account-popup.njk" %}
     </div>
 </header>
+
+<div id="shared-i18n" hidden data-full="{{ t('toast.full') }}"></div>

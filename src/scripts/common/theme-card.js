@@ -1,5 +1,5 @@
-import { buildThemesBinary, themeSize, prepareTheme } from "./themes-utils.js";
-import { userThemes, saveUserThemes, updateThemesInterface } from "./archive.js";
+import { buildThemesBinary } from "./themes-utils.js";
+import { addToPack } from "./archive.js";
 import { registerSimulator, loadThemeArea, selectTheme } from "./simulator.js";
 
 export async function addThemeCards(grid, themes, isCurrent = () => true) {
@@ -12,13 +12,7 @@ export async function addThemeCards(grid, themes, isCurrent = () => true) {
         const iframe = themeCardTemplateCopy.getElementById("simulator");
         const button = themeCardTemplateCopy.getElementById("button");
 
-        button.addEventListener("click", async () => {
-            const size = themeSize(await prepareTheme(theme));
-            if (updateThemesInterface(size)) {
-                userThemes.push(theme);
-                saveUserThemes();
-            }
-        });
+        button.addEventListener("click", () => addToPack(theme));
 
         themeCardTemplateCopy.getElementById("title").appendChild(document.createTextNode(theme.name));
         themeCardTemplateCopy.getElementById("author").appendChild(document.createTextNode(theme.pseudo));

@@ -1,0 +1,61 @@
+<div
+    id="account-i18n"
+    hidden
+    data-copied="{{ t('account.key.copied') }}"
+    data-signed-in="{{ t('account.signedIn') }}"
+    data-delete-button="{{ t('account.delete.button') }}"
+    data-delete-confirm="{{ t('account.delete.confirm') }}"
+    data-error-pseudo="{{ t('account.error.pseudo') }}"
+    data-error-taken="{{ t('account.error.taken') }}"
+    data-error-key="{{ t('account.error.key') }}"
+    data-error-limit="{{ t('account.error.limit') }}"
+    data-error-network="{{ t('account.error.network') }}"
+    data-error-generic="{{ t('account.error.generic') }}"
+></div>
+
+<div class="account-menu">
+    <button type="button" id="account-button" class="account-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-popup" aria-label="{{ t("header.account") }}">
+        <div id="user-icon" class="inverse-color logo">
+            <span class="tooltiptext inverse-color">{{ t("header.account") }}</span>
+        </div>
+        <span class="account-name hidden" id="account-name"></span>
+    </button>
+
+    <div class="account-popup hidden" id="account-popup" role="dialog" aria-label="{{ t("header.account") }}" data-state="signed-out">
+        <button type="button" class="account-close" id="account-close" aria-label="{{ t("close") }}">×</button>
+
+        <form class="account-pane" id="login-form" data-when="signed-out">
+            <h3>{{ t("account.login.heading") }}</h3>
+            <input id="login-key" type="password" autocomplete="off" required placeholder="{{ t("account.login.key") }}" aria-label="{{ t("account.login.key") }}" />
+            <button type="submit">{{ t("account.login.button") }}</button>
+            <p class="card-text error hidden" id="login-error"></p>
+            <button type="button" class="link-button" id="show-create">{{ t("account.noAccount") }}</button>
+        </form>
+
+        <form class="account-pane" id="create-form" data-when="create">
+            <h3>{{ t("account.create.title") }}</h3>
+            <input id="create-pseudo" type="text" maxlength="15" autocomplete="off" required placeholder="{{ t("account.create.pseudo") }}" aria-label="{{ t("account.create.pseudo") }}" />
+            <button type="submit">{{ t("account.create.button") }}</button>
+            <p class="card-text error hidden" id="create-error"></p>
+            <button type="button" class="link-button" id="show-login">{{ t("account.login.title") }}</button>
+        </form>
+
+        <div class="account-pane" data-when="new-key">
+            <h3>{{ t("account.key.title") }}</h3>
+            <p class="card-text error">{{ t("account.key.warning") }}</p>
+            <input id="new-key" type="text" readonly aria-label="{{ t("account.key.title") }}" />
+            <div class="account-buttons">
+                <button type="button" id="key-copy">{{ t("account.key.copy") }}</button>
+                <button type="button" id="key-download">{{ t("account.key.download") }}</button>
+            </div>
+            <button type="button" id="key-saved">{{ t("account.key.saved") }}</button>
+        </div>
+
+        <div class="account-pane" data-when="signed-in">
+            <p class="card-text" id="account-pseudo"></p>
+            <button type="button" id="sign-out">{{ t("account.signOut") }}</button>
+            <button type="button" id="delete-account" class="danger">{{ t("account.delete.button") }}</button>
+            <p class="card-text error hidden" id="delete-error"></p>
+        </div>
+    </div>
+</div>

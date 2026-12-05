@@ -2,4 +2,88 @@
 {% set title = t("title.package") %}
 {% set description = t("description.package") %}
 {% block content %}
+    {% include "partials/flash-overlay.njk" %}
+
+    <div
+        id="package-i18n"
+        hidden
+        data-empty="{{ t('package.empty') }}"
+        data-move-up="{{ t('package.move.up') }}"
+        data-move-down="{{ t('package.move.down') }}"
+        data-remove="{{ t('package.remove') }}"
+        data-clear-confirm="{{ t('package.clear.confirm') }}"
+        data-clear="{{ t('package.clear') }}"
+        data-row-add="{{ t('themes.add') }}"
+        data-row-edit="{{ t('package.row.edit') }}"
+        data-row-delete="{{ t('package.row.delete') }}"
+        data-row-confirm="{{ t('package.row.confirm') }}"
+        data-row-updated="{{ t('package.row.updated') }}"
+        data-badge-approved="{{ t('package.badge.approved') }}"
+        data-badge-pending="{{ t('package.badge.pending') }}"
+        data-flash-idle="{{ t('package.flash.idle') }}"
+        data-flash-no-salty="{{ t('package.flash.noSalty') }}"
+        data-flash-unsupported="{{ t('package.flash.unsupported') }}"
+        data-flash-error="{{ t('package.flash.error') }}"
+        data-flash-no-usb="{{ t('package.flash.noUsb') }}"
+        data-flash-send="{{ t('package.flash.send') }}"
+    ></div>
+
+    <section class="package" id="package" data-prefix="{{ prefix }}">
+        <h2>{{ t("package.title") }}</h2>
+
+        <div class="package-layout">
+            <div class="package-main">
+                <div class="pack-tabs" role="tablist">
+                    <button type="button" class="pack-tab" role="tab" id="tab-pack" data-tab="pack" aria-controls="panel-pack" aria-selected="true">{{ t("package.tab.pack") }}</button>
+                    <button type="button" class="pack-tab" role="tab" id="tab-local" data-tab="local" aria-controls="panel-local" aria-selected="false">{{ t("package.local.title") }}</button>
+                    <button type="button" class="pack-tab hidden" role="tab" id="tab-published" data-tab="published" aria-controls="panel-published" aria-selected="false">
+                        {{ t("package.published.title") }}
+                    </button>
+                </div>
+                <div role="tabpanel" id="panel-pack" aria-labelledby="tab-pack" class="package-main">
+                    <div class="hidden" id="pack-empty">
+                        <p class="card-text">{{ t("package.empty") }}</p>
+                        <p class="card-text"><a href="{{ prefix }}/themes/browse">{{ t("package.empty.browse") }}</a> - <a href="{{ prefix }}/themes/new">{{ t("package.empty.create") }}</a></p>
+                    </div>
+
+                    <ol class="pack-list" id="pack-list"></ol>
+                    <div class="package-actions">
+                        <button type="button" id="pack-clear" class="hidden">{{ t("package.clear") }}</button>
+                    </div>
+                </div>
+
+                <div role="tabpanel" id="panel-local" aria-labelledby="tab-local" class="package-main hidden">
+                    <div class="hidden" id="local-empty">
+                        <p class="card-text">{{ t("package.local.empty") }}</p>
+                        <p class="card-text"><a href="{{ prefix }}/themes/new">{{ t("package.local.create") }}</a></p>
+                    </div>
+
+                    <ol class="pack-list" id="local-list"></ol>
+                </div>
+
+                <div role="tabpanel" id="panel-published" aria-labelledby="tab-published" class="package-main hidden">
+                    <div class="hidden" id="published-empty">
+                        <p class="card-text">{{ t("package.published.empty") }}</p>
+                        <p class="card-text"><a href="{{ prefix }}/themes/new">{{ t("package.local.create") }}</a></p>
+                    </div>
+                    <p class="card-text error hidden" id="published-error"></p>
+                    <ol class="pack-list" id="published-list"></ol>
+                </div>
+            </div>
+
+            <div class="package-sim" id="pack-sim">
+                <div class="pack-viewer" id="pack-viewer">
+                    <iframe id="pack-simulator" data-src="/bin/SaltyOS.epsilon.html?embed" title="SaltyOS simulator" scrolling="no"></iframe>
+                    <div class="pack-sim-controls">
+                        <button type="button" id="pack-prev" title="{{ t("package.sim.prev") }}" aria-label="{{ t("package.sim.prev") }}">‹</button>
+                        <span class="pack-sim-label" id="pack-sim-label"></span>
+                        <button type="button" id="pack-next" title="{{ t("package.sim.next") }}" aria-label="{{ t("package.sim.next") }}">›</button>
+                    </div>
+                    <div class="pack-send-block" id="pack-send-block">
+                        <button type="button" id="pack-send" class="pack-send" aria-disabled="true">{{ t("package.flash.idle") }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}

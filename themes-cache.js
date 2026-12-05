@@ -1,7 +1,7 @@
 import { Theme } from "./models/theme.js";
 
 const MAX_ENTRIES = 100;
-const SORT_FIELDS = { date: "createdAt", name: "name", author: "pseudo" };
+const SORT_FIELDS = { date: "updatedAt", name: "name", author: "pseudo" };
 
 export const SORTS = Object.keys(SORT_FIELDS);
 

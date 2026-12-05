@@ -159,24 +159,5 @@
         </div>
     </div>
 
-    <div id="flash-overlay" class="overlay flash-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="flash-title" aria-live="polite">
-        <div class="flash-progress">
-            <h3 id="flash-title" data-when="running">{{ t("install.flash.title") }}</h3>
-            <h3 class="error" data-when="error">{{ t("install.flash.error.title") }}</h3>
-
-            <p class="card-text" data-when="running">{{ t("install.flash.warning") }}</p>
-            <p class="card-text" data-when="error">{{ t("install.flash.error.text") }}</p>
-
-            <div class="flash-progress-body" data-when="running">
-                <div class="themes-size-bar-container">
-                    <div class="themes-size-bar" id="flash-progress-fill"></div>
-                </div>
-                <div class="flash-progress-meta">
-                    <span class="themes-size-text" id="flash-progress-percent">0%</span>
-                </div>
-            </div>
-
-            <button type="button" id="flash-progress-close" data-when="error">{{ t("install.flash.close") }}</button>
-        </div>
-    </div>
+    {% include "partials/flash-overlay.njk" %}
 {% endblock %}

@@ -36,9 +36,10 @@ router.use(authFailLimiter, adminOnly);
 
 router.get("/themes", async (req, res) => {
     const isApproved = req.query.isApproved === "true";
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 50);
 
     const themes = await Theme.find({ isApproved })
-        .sort({ createdAt: isApproved ? -1 : 1 })
+        .sort({ updatedAt: isApproved ? -1 : 1 })
         .limit(limit);
     res.set("Cache-Control", "no-store").json(themes.map((theme) => ({ ...theme.toClient(), isApproved: theme.isApproved })));
 });
@@ -49,20 +50,20 @@ router.post("/themes/:id/approve", async (req, res) => {
     const theme = await Theme.findById(req.params.id);
     if (!theme) throw new HttpError(404, "Theme not found");
 
-    theme.status = "approved";
+    theme.isApproved = true;
     await theme.save();
     invalidateThemesCache();
-    res.json({ id: theme.id, name: theme.name, status: theme.status });
+    res.json({ id: theme.id, name: theme.name, isApproved: theme.isApproved });
 });
 
 router.delete("/themes/:id", async (req, res) => {
     if (!ID.test(req.params.id)) throw new HttpError(404, "Theme not found");
 
-    const theme = await Theme.findById(req.params.id).select("status");
+    const theme = await Theme.findById(req.params.id).select("isApproved");
     if (!theme) throw new HttpError(404, "Theme not found");
 
     await theme.deleteOne();
-    if (theme.status === "approved") invalidateThemesCache();
+    if (theme.isApproved) invalidateThemesCache();
     res.status(204).end();
 });
 

@@ -1,8 +1,9 @@
-import { themeSize, prepareTheme } from "./common/themes-utils.js";
-import { userThemes, updateThemesInterface } from "./common/archive.js";
+import { initPack } from "./common/archive.js";
 import { initLangSwitcher } from "./common/lang-switcher.js";
 import { initIndex } from "./routes/index.js";
 import { initBrowse } from "./routes/browse.js";
+import { initPackage } from "./routes/package.js";
+import { initAccountPopup } from "./common/account-popup.js";
 import { initInstall } from "./routes/install.js";
 
 import "./common/icons.js";
@@ -10,11 +11,8 @@ import "./common/icons.js";
 initLangSwitcher();
 
 async function startup() {
-    await Promise.all(
-        userThemes.map(async (theme) => {
-            updateThemesInterface(themeSize(await prepareTheme(theme)));
-        }),
-    );
+    await initPack();
+    initAccountPopup();
 
     if (document.getElementById("latest-themes-grid")) {
         await initIndex();
@@ -22,6 +20,10 @@ async function startup() {
 
     if (document.getElementById("browse-grid")) {
         await initBrowse();
+    }
+
+    if (document.getElementById("package")) {
+        initPackage();
     }
 
     if (window.location.pathname.includes("install")) {

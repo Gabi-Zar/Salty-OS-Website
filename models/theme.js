@@ -78,7 +78,7 @@ const themeSchema = new mongoose.Schema(
     { timestamps: true },
 );
 
-themeSchema.index({ isApproved: 1, createdAt: -1 });
+themeSchema.index({ isApproved: 1, updatedAt: -1 });
 themeSchema.index({ name: 1 }, { unique: true, collation: { locale: "en", strength: 2 } });
 
 themeSchema.statics.fromPayload = function (payload, author) {
@@ -114,6 +114,7 @@ themeSchema.methods.toClient = function () {
         name: this.name,
         pseudo: this.pseudo,
         createdAt: this.createdAt.toISOString(),
+        updatedAt: this.updatedAt.toISOString(),
         colors: Object.fromEntries(colors ?? []),
         variables: {
             defaultCircleLevel: variables.defaultCircleLevel,

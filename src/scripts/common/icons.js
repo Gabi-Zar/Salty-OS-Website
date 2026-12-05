@@ -11,6 +11,12 @@ archiveIcon.addEventListener("mouseleave", () => {
     archiveIconAnimation.play();
 });
 
+const userIcon = document.getElementById("user-icon");
+const userIconAnimation = lottie.loadAnimation({ container: userIcon, renderer: "svg", loop: false, autoplay: false, path: "https://useanimations.com/icons/user.json" });
+userIcon.addEventListener("mouseenter", () => {
+    if (!motion.matches && userIconAnimation.isPaused) userIconAnimation.playSegments([0, userIconAnimation.totalFrames], true);
+});
+
 function animateLoopingIcon(element, path) {
     const animation = lottie.loadAnimation({ container: element, renderer: "svg", loop: true, autoplay: false, path });
     let stopAfterCycle = false;

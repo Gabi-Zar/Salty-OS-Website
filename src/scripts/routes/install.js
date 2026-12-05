@@ -1,6 +1,7 @@
 import Numworks from "salty-os.js";
 import { linkNwa } from "../common/nwlink.js";
 import { showToast } from "../common/toast.js";
+import { createFlashOverlay, flashSteps } from "../common/flash.js";
 
 async function wait(ms) {
     await new Promise((r) => setTimeout(r, ms));
@@ -289,47 +290,16 @@ export async function initInstall() {
             const themesAddress = info[slotID].saltyOS?.themesArea?.[slotChar].start ?? (slotChar === "A" ? 0x90670000 : 0x90270000);
 
             async function flash(plan) {
-                showFlash();
-                const previous = calculator.device.logProgress;
+                flashOverlay.show();
                 let newInfo;
-                let shown = 0;
-                const show = (ratio) => {
-                    shown = Math.max(shown, ratio);
-                    setFlashProgress(shown);
-                };
                 try {
-                    const steps = await plan();
-
-                    const total = steps.reduce((n, s) => n + s.buffer.byteLength, 0) || 1;
-                    let before = 0;
-
-                    for (const step of steps) {
-                        const size = step.buffer.byteLength;
-
-                        let phase = 0;
-                        let last = 0;
-                        calculator.device.logProgress = (done, expected) => {
-                            if (done < last) phase = 1;
-                            last = done;
-                            const inStep = (phase + (expected ? done / expected : 0)) / 2;
-                            show((before + inStep * size) / total);
-                        };
-                        show(before / total);
-
-                        calculator.device.startAddress = step.address;
-                        await calculator.device.do_download(calculator.transferSize, step.buffer, false);
-
-                        before += size;
-                        show(before / total);
-                    }
+                    await flashSteps(calculator, await plan(), flashOverlay.setProgress);
                     newInfo = await calculator.getPlatformInfo();
                 } catch (error) {
-                    showFlashError();
+                    flashOverlay.error();
                     throw error;
-                } finally {
-                    calculator.device.logProgress = previous;
                 }
-                hideFlash();
+                flashOverlay.hide();
                 updateInstallInterface(model, newInfo);
             }
 
@@ -396,6 +366,7 @@ export async function initInstall() {
         }
     }
 
+    const flashOverlay = createFlashOverlay();
     let calculator = new Numworks();
 
     async function connectCalculator() {
@@ -455,42 +426,6 @@ export async function initInstall() {
             if (!select.contains(event.target)) closeSelect(select);
         });
     });
-
-    const flashEl = {
-        overlay: document.getElementById("flash-overlay"),
-        fill: document.getElementById("flash-progress-fill"),
-        percent: document.getElementById("flash-progress-percent"),
-        close: document.getElementById("flash-progress-close"),
-    };
-
-    function setFlashProgress(ratio) {
-        const pct = Math.round(Math.min(1, Math.max(0, ratio || 0)) * 100);
-        flashEl.fill.style.width = `${pct}%`;
-        flashEl.percent.textContent = `${pct}%`;
-    }
-
-    function blockUnload(event) {
-        event.preventDefault();
-        event.returnValue = "";
-    }
-
-    function showFlash() {
-        flashEl.overlay.classList.remove("hidden", "is-error");
-        setFlashProgress(0);
-        window.addEventListener("beforeunload", blockUnload);
-    }
-
-    function hideFlash() {
-        flashEl.overlay.classList.add("hidden");
-        window.removeEventListener("beforeunload", blockUnload);
-    }
-
-    function showFlashError() {
-        flashEl.overlay.classList.add("is-error");
-        window.removeEventListener("beforeunload", blockUnload);
-    }
-
-    flashEl.close.onclick = hideFlash;
 
     async function fetchBuffer(url) {
         const res = await fetch(url);

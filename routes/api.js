@@ -30,8 +30,6 @@ async function authorFromKey(req) {
     return author;
 }
 
-const summary = (theme) => ({ id: theme.id, name: theme.name, isApproved: theme.isApproved, createdAt: theme.createdAt });
-
 function intParam(value, min, max, fallback) {
     value = Number(value);
     if (!Number.isInteger(value) || value < min || value > max) return fallback;
@@ -86,7 +84,7 @@ router.post("/publish-theme", publishLimiter, authFailLimiter, express.json({ li
         throw err;
     }
 
-    res.status(201).json(summary(theme));
+    res.status(201).end();
 });
 
 router.get("/me", authFailLimiter, async (req, res) => {
@@ -96,8 +94,32 @@ router.get("/me", authFailLimiter, async (req, res) => {
 
 router.get("/my-themes", authFailLimiter, async (req, res) => {
     const author = await authorFromKey(req);
-    const themes = await Theme.find({ authorId: author._id }).select("name isApproved createdAt").sort({ createdAt: -1 });
-    res.set("Cache-Control", "no-store").json({ pseudo: author.pseudo, themes: themes.map(summary) });
+    const themes = await Theme.find({ authorId: author._id }).sort({ updatedAt: -1 });
+    res.set("Cache-Control", "no-store").json({ pseudo: author.pseudo, themes: themes.map((theme) => ({ ...theme.toClient(), isApproved: theme.isApproved })) });
+});
+
+router.patch("/themes/:id", publishLimiter, authFailLimiter, express.json({ limit: "1mb" }), async (req, res) => {
+    const author = await authorFromKey(req);
+    if (!ID.test(req.params.id)) throw new HttpError(404, "Theme not found");
+
+    const theme = await Theme.findOne({ _id: req.params.id, authorId: author._id });
+    if (!theme) throw new HttpError(404, "Theme not found");
+
+    const newTheme = Theme.fromPayload(req.body?.theme, author);
+    theme.name = newTheme.name;
+    theme.set("data", newTheme.toObject().data);
+    theme.isApproved = false;
+    await theme.validate();
+
+    try {
+        await theme.save();
+    } catch (err) {
+        if (err?.code === 11000) throw new HttpError(409, `A theme named "${newTheme.name}" already exists`);
+        throw err;
+    }
+
+    if (theme.isApproved) invalidateThemesCache();
+    res.status(200).end();
 });
 
 router.delete("/themes/:id", authFailLimiter, async (req, res) => {
@@ -115,7 +137,7 @@ router.delete("/themes/:id", authFailLimiter, async (req, res) => {
 router.delete("/account", authFailLimiter, async (req, res) => {
     const author = await authorFromKey(req);
 
-    const approved = await Theme.exists({ authorId: author._id, status: "approved" });
+    const approved = await Theme.exists({ authorId: author._id, isApproved: true });
     await Theme.deleteMany({ authorId: author._id });
     await Author.deleteOne({ _id: author._id });
 
