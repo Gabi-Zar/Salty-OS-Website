@@ -202,7 +202,7 @@ importers:
         version: 2.2.0(prettier@3.10.2)
       salty-os.js:
         specifier: github:Gabi-Zar/salty-os.js
-        version: https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/3e5d8b1292d21fccc525e33df2cbdea343411385
+        version: https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/6b33d6dfad9b9b4df42f399b51c062ec5ccd1c79
 
 packages:
 
@@ -731,8 +731,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  salty-os.js@https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/3e5d8b1292d21fccc525e33df2cbdea343411385:
-    resolution: {gitHosted: true, integrity: sha512-1gBzgKve1+v6KZQj6jT+LIPqjapf/JDDXEbP+Y1nDd9hjB8juPEbx7dEB1xiYmWoG39EDVjUgOX+YsGttBUNIg==, tarball: https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/3e5d8b1292d21fccc525e33df2cbdea343411385}
+  salty-os.js@https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/6b33d6dfad9b9b4df42f399b51c062ec5ccd1c79:
+    resolution: {gitHosted: true, integrity: sha512-kbnHmmJ4OYne2QbZOPZVRgZ0rOG0xvpIfwuxjyvGuBBJXSu80d/nmqeXbkLrgm0tgvZgifyJBjivdOSjCdtenw==, tarball: https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/6b33d6dfad9b9b4df42f399b51c062ec5ccd1c79}
     version: 1.5.0
 
   send@1.2.1:
@@ -1279,7 +1279,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  salty-os.js@https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/3e5d8b1292d21fccc525e33df2cbdea343411385:
+  salty-os.js@https://codeload.github.com/Gabi-Zar/salty-os.js/tar.gz/6b33d6dfad9b9b4df42f399b51c062ec5ccd1c79:
     dependencies:
       webdfu: 1.0.5
 

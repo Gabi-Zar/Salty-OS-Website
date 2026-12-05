@@ -155,8 +155,7 @@
     "install.value.valid": "Valide",
     "install.value.invalid": "Invalide",
     "install.value.salty.locked": "Impossible de flasher l'emplacement A sur une calculatrice verrouillée",
-    "install.value.kernel.locked": "Salty Kernel ne prend en charge que les N0110 déverrouillées",
-    "install.value.salty.badslot": "Impossible de flasher l'emplacement en cours d'exécution. Redémarrez pour basculer vers l'emplacement A si il est valide, ou vers le bootloader sur une calculatrice déverrouillée",
+    "install.value.kernel.locked": "Salty Kernel ne prend en charge que les N0110 ou N0115 déverrouillées",
     "install.value.salty.wrongSlot": "SaltyOS avec plus d'espace pour les applications externes ne peut être installé que sur l'emplacement A, car il utilise l'espace de l'emplacement B pour stocker les applications externes",
     "install.value.noOmegaUsername": "Le changement de nom d'utilisateur d'Omega/Upsilon n'est pas pris en charge",
     "install.value.noUsername": "Votre OS est trop ancien pour prendre en charge le nom d'utilisateur. Mettez-le à jour vers la version 22+",
@@ -171,6 +170,10 @@
     "install.flash.warning": "Ne débranchez pas la calculatrice et ne fermez pas cette page avant la fin de l'opération.",
     "install.flash.error.title": "Échec du flash",
     "install.flash.error.text": "Une erreur s'est produite lors de l'écriture sur la calculatrice. Vérifiez le câble et réessayez. Refaites le flash depuis cette page.",
+    "install.runningSlot.title": "Le flash peut échouer",
+    "install.runningSlot.text": "Cet emplacement semble être celui en cours d'exécution, le flash peut donc échouer. Par sécurité, redémarrez pour basculer vers l'autre emplacement ou vers le bootloader sur une calculatrice déverrouillée. Êtes-vous sûr de vouloir continuer ?",
+    "install.runningSlot.confirm": "Flasher quand même",
+    "cancel": "Annuler",
     "close": "Fermer",
     "toast.full": "Votre pack de thèmes est plein."
 }

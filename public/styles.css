@@ -534,7 +534,7 @@ section {
 .card-text {
     display: flex;
     justify-content: center;
-    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-size: clamp(1rem, 2vw, 1.3rem);
     padding: 4px 0;
     text-align: center;
 }
@@ -1770,6 +1770,20 @@ section.install {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+}
+
+.flash-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.flash-confirm-actions button {
+    width: 11rem;
+    height: 48px;
+    padding: 0 12px;
+    font-size: clamp(15px, 2vw, 20px);
 }
 
 .flash-overlay:not(.is-error) [data-when="error"],

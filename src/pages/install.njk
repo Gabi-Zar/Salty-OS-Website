@@ -138,7 +138,6 @@
         data-valid="{{ t('install.value.valid') }}"
         data-invalid="{{ t('install.value.invalid') }}"
         data-salty-locked="{{ t('install.value.salty.locked') }}"
-        data-salty-badslot="{{ t('install.value.salty.badslot') }}"
         data-wrong-slot="{{ t('install.value.salty.wrongSlot') }}"
         data-kernel-locked="{{ t('install.value.kernel.locked') }}"
         data-no-omega-username="{{ t('install.value.noOmegaUsername') }}"
@@ -156,6 +155,17 @@
         <div class="webusb-error">
             <h3 class="error">{{ t("install.webusberror.title") }}</h3>
             <p class="error">{{ t("install.webusberror.subtitle") }}</p>
+        </div>
+    </div>
+
+    <div id="running-slot-overlay" class="overlay flash-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="running-slot-title">
+        <div class="flash-progress">
+            <h3 id="running-slot-title">{{ t("install.runningSlot.title") }}</h3>
+            <p class="card-text">{{ t("install.runningSlot.text") }}</p>
+            <div class="flash-confirm-actions">
+                <button type="button" id="running-slot-cancel">{{ t("cancel") }}</button>
+                <button type="button" id="running-slot-confirm">{{ t("install.runningSlot.confirm") }}</button>
+            </div>
         </div>
     </div>
 

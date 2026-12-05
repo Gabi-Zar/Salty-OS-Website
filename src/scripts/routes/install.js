@@ -22,6 +22,28 @@ export async function initInstall() {
     const root = document.getElementById("install");
     const i18n = document.getElementById("install-i18n").dataset;
 
+    const runningSlotOverlay = document.getElementById("running-slot-overlay");
+    const runningSlotConfirm = document.getElementById("running-slot-confirm");
+    const runningSlotCancel = document.getElementById("running-slot-cancel");
+
+    function confirmRunningSlot() {
+        return new Promise((resolve) => {
+            const close = (result) => {
+                runningSlotOverlay.classList.add("hidden");
+                document.removeEventListener("keydown", onKeydown);
+                resolve(result);
+            };
+            const onKeydown = (event) => {
+                if (event.key === "Escape") close(false);
+            };
+            runningSlotConfirm.onclick = () => close(true);
+            runningSlotCancel.onclick = () => close(false);
+            document.addEventListener("keydown", onKeydown);
+            runningSlotOverlay.classList.remove("hidden");
+            runningSlotCancel.focus();
+        });
+    }
+
     function setState(state) {
         root.dataset.state = state;
     }
@@ -241,6 +263,7 @@ export async function initInstall() {
             const installButton = document.getElementById(`install-button-${slotChar}`);
 
             const reasons = { salty: null, ablauncher: null, saltyKernel: null, saltyBig: null, epsilon: null, uninstall: null, erase: null };
+            let warnRunningSlot = false;
 
             if (slotChar === "A" && !state) {
                 reasons.salty = i18n.saltyLocked;
@@ -248,14 +271,9 @@ export async function initInstall() {
                 reasons.erase = i18n.saltyLocked;
                 reasons.epsilon = i18n.saltyLocked;
             } else if (info.slot.name !== "Bootloader" && (info.slot.name === slotChar || info.slot.kernelName === slotChar)) {
-                reasons.salty = i18n.saltyBadslot;
-                reasons.saltyKernel = i18n.saltyBadslot;
-                reasons.saltyBig = i18n.saltyBadslot;
-                reasons.erase = i18n.saltyBadslot;
-                reasons.uninstall = i18n.saltyBadslot;
-                reasons.epsilon = i18n.saltyBadslot;
+                warnRunningSlot = true;
             }
-            if (!state || model !== "0110") {
+            if (!state || model === "0120") {
                 reasons.saltyKernel = i18n.kernelLocked;
                 reasons.saltyBig = i18n.kernelLocked;
             }
@@ -287,7 +305,6 @@ export async function initInstall() {
 
             const slotAddress = slotChar === "A" ? 0x90000000 : 0x90400000;
             const userlandAddress = slotChar === "A" ? 0x90020000 : 0x90420000;
-            const themesAddress = info[slotID].saltyOS?.themesArea?.[slotChar].start ?? (slotChar === "A" ? 0x90670000 : 0x90270000);
 
             async function flash(plan) {
                 flashOverlay.show();
@@ -308,19 +325,16 @@ export async function initInstall() {
                     flash(async () => [
                         ...(await dfuSteps(`/bin/SaltyOS.userland.onboarding.allow3rdparty.${slotChar}.n${model}.dfu`)),
                         await binStep(`/bin/Epsilon.kernel.${slotChar}.n${model}.bin`, slotAddress),
-                        await binStep("/bin/SaltyOS.theme_area.bin", themesAddress),
                     ]),
                 saltyKernel: () =>
                     flash(async () => [
                         ...(await dfuSteps(`/bin/SaltyOS.userland.onboarding.allow3rdparty.${slotChar}.custom_kernel.n${model}.dfu`)),
                         await binStep(`/bin/SaltyOS.kernel.${slotChar}.n${model}.bin`, slotAddress),
-                        await binStep("/bin/SaltyOS.theme_area.bin", themesAddress),
                     ]),
                 saltyBig: () =>
                     flash(async () => [
                         ...(await dfuSteps(`/bin/SaltyOS.userland.onboarding.allow3rdparty.${slotChar}.big_userland.n${model}.dfu`)),
                         await binStep(`/bin/SaltyOS.kernel.${slotChar}.n${model}.bin`, slotAddress),
-                        await binStep("/bin/SaltyOS.theme_area.bin", themesAddress),
                     ]),
                 epsilon: () =>
                     flash(async () => [await binStep(`/bin/Epsilon.userland.${slotChar}.n${model}.bin`, userlandAddress), await binStep(`/bin/Epsilon.kernel.${slotChar}.n${model}.bin`, slotAddress)]),
@@ -355,6 +369,7 @@ export async function initInstall() {
             };
 
             installButton.onclick = async () => {
+                if (warnRunningSlot && !(await confirmRunningSlot())) return;
                 installButton.disabled = true;
                 closeSelect(select);
                 try {

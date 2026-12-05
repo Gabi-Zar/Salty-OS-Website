@@ -155,8 +155,7 @@
     "install.value.valid": "Valid",
     "install.value.invalid": "Invalid",
     "install.value.salty.locked": "You can't flash slot A on a locked calculator",
-    "install.value.kernel.locked": "Salty Kernel only supports unlocked N0110",
-    "install.value.salty.badslot": "You can't flash the running slot. Please reboot to switch to slot A if it is valid, or to the bootloader on an unlocked calculator",
+    "install.value.kernel.locked": "Salty Kernel only supports unlocked N0110 or N0115",
     "install.value.salty.wrongSlot": "SaltyOS with more external apps space can only be installed on slot A because it uses slot B space to store external apps",
     "install.value.noOmegaUsername": "Renaming the Omega/Upsilon username is not supported",
     "install.value.noUsername": "Your OS is too old to support username. Please update to 22+",
@@ -171,6 +170,10 @@
     "install.flash.warning": "Do not unplug the calculator or close this page until it is finished.",
     "install.flash.error.title": "Flash failed",
     "install.flash.error.text": "Something went wrong while writing to the calculator. Check the cable and try again. Flash it again from this page.",
+    "install.runningSlot.title": "The flash may fail",
+    "install.runningSlot.text": "This slot seems to be the running one, so the flash may fail. To be safe, reboot to switch to the other slot or to the bootloader on an unlocked calculator. Are you sure you want to continue?",
+    "install.runningSlot.confirm": "Flash anyway",
+    "cancel": "Cancel",
     "close": "Close",
     "toast.full": "Your theme pack is full."
 }
